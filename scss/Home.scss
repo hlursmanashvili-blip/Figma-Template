@@ -1,9 +1,15 @@
 @use "sass:map";
 @use "base/reset";
 @use "abstracts/colors";
-@use "layout/header";
-@use "layout/middle";
-//@media (max-width:675px)
-@use "components/buttons";
-@use "abstracts/mixins";
+@use "layout/_footer";
+@media (max-width:675px)
+{
+.nav{
+    display: flex;
+    width:100%;
+padding: 16px 24px;
+justify-content: space-between;
+align-items: center;
+align-self: stretch;
+background: map.get(colors.$colors, background-nav);}}
 
