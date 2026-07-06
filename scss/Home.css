@@ -7,18 +7,21 @@
 
 footer {
   width: 100%;
-  background: white;
-  padding: 16px 24px;
+  background: #E1DBCB;
+  padding: 24px;
+}
+footer .footer-content {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  gap: 24px;
 }
 footer .footer-text {
-  font-family: "Inter";
-  font-style: normal;
+  font-family: "Inter", sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 17px;
+  text-align: center;
 }
 
 @media (max-width: 675px) {
