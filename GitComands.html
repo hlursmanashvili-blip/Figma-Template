@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git-ის სრული უულტიმატუმ ენციკლოპედია</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --container-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --old-code: #f43f5e;
+            --new-code: #10b981;
+            --accent: #38bdf8;
+            --border-color: #334155;
+            --tab-active: #38bdf8;
+            --tab-inactive: #475569;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --container-bg: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --old-code: #e11d48;
+            --new-code: #059669;
+            --accent: #0284c7;
+            --border-color: #cbd5e1;
+            --tab-active: #0284c7;
+            --tab-inactive: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        h1 { margin: 0; font-size: 26px; letter-spacing: -0.5px; }
+
+        .theme-btn {
+            background: var(--accent);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .theme-btn:hover { transform: scale(1.05); }
+
+        .search-box {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .search-box:focus { border-color: var(--accent); outline: none; }
+
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: var(--tab-inactive);
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--tab-active);
+            color: var(--bg-color);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .git-row {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .row-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .task {
+            flex: 1.2;
+            min-width: 250px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .code-block {
+            display: flex;
+            gap: 15px;
+            flex: 2.5;
+            min-width: 350px;
+        }
+
+        .code-box {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            word-break: break-all;
+        }
+
+        .code-box.old {
+            background: rgba(244, 63, 94, 0.1);
+            color: var(--old-code);
+            border: 1px dashed var(--old-code);
+        }
+
+        .code-box.new {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--new-code);
+            border: 1px solid var(--new-code);
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding-left: 8px;
+        }
+        .copy-btn:hover { color: var(--text-color); }
+
+        .details-btn {
+            background: none;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .details-btn:hover { background: var(--accent); color: var(--bg-color); }
+
+        .details-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .details-content.show { display: block; }
+
+        .badge {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+        .badge.old-b { background: var(--old-code); color: white; }
+        .badge.new-b { background: var(--new-code); color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Git-ის სრული ინტერაქტიული ენციკლოპედია (ვერსია 2.0)</h1>
+        <button class="theme-btn" onclick="toggleTheme()">ტონალობის შეცვლა</button>
+    </header>
+
+    <input type="text" id="search" class="search-box" placeholder="მოძებნეთ ნებისმიერი სიტყვა ან ბრძანება (მაგ: email, push, reset, graph)..." oninput="filterAll()">
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-local')">1. ლოკალური მუშაობა & კონფიგი</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-upload')">2. ატვირთვა & Remote</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-download')">3. ჩამოტვირთვა & სინქრონიზაცია</button>
+    </div>
+
+    <div id="tab-local" class="tab-content active">
+        
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">გლობალური იუზერნეიმის დაყენება</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git config --global user.name "თქვენი სახელი" <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> პირველად გიტის დაყენებისას აუცილებელია, რათა გიტმა იცოდეს ვინ აკეთებს ცვლილებებს.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">გლობალური მეილის დაყენება</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git config --global user.email "name@example.com" <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> აკავშირებს თქვენს ლოკალურ მოქმედებებს GitHub/GitLab ექაუნთთან.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ყველა პარამეტრის/კონფიგის შემოწმება</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git config --list <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> გამოგიტანთ ყველა დაყენებულ ინფორმაციას (სახელი, მეილი და ა.შ.).
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ახალი პროექტის ინიციალიზაცია</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git init <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> ქმნის ფარულ <code>.git</code> ფოლდერს და გიტი იწყებს ამ საქაღალდის კონტროლს.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ფაილების სტატუსის ნახვა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git status <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> გიჩვენებთ რომელი ფაილებია შეცვლილი, წაშლილი ან ახალი.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ცვლილებების მომზადება (Staging)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git add . <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>შენიშვნა:</strong> წერტილი ნიშნავს ყველა ფაილს. კონკრეტული ფაილისთვის დაწერეთ: <code>git add filename.txt</code>.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ცვლილებების სამუდამოდ შენახვა ვერსიაში</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git commit -m "კომენტარი" <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> ინახავს მომზადებულ ფაილებს ისტორიაში.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">არსებულ ტოტზე (Branch) გადართვა</div>
+                <div class="code-block">
+                    <div class="code-box old"><div><span class="badge old-b">ძველი</span><br>git checkout main</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                    <div class="code-box new"><div><span class="badge new-b">ახალი</span><br>git switch main</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>ახსნა:</strong> ახალი ბრძანება <code>git switch</code> გაცილებით უფრო უსაფრთხო და კონკრეტულია.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ახალი ტოტის შექმნა და გადასვლა</div>
+                <div class="code-block">
+                    <div class="code-box old"><div><span class="badge old-b">ძველი</span><br>git checkout -b dev</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                    <div class="code-box new"><div><span class="badge new-b">ახალი</span><br>git switch -c dev</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>ახსნა:</strong> ფლაგი <code>-c</code> ნიშნავს <b>Create</b>-ს.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ლოკალური ტოტის წაშლა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git branch -d branch_name <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>ახსნა:</strong> წაშლის ტოტს თქვენს კომპიუტერში. თუ ტოტში ისეთი კოდია, რომელიც ჯერ არსად არ შეგიერთებიათ, გიტი უსაფრთხოებისთვის უარს გეტყვით. ძალდატანებით წასაშლელად გამოიყენეთ დიდი <code>-D</code>.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ფაილში ცვლილებების წაშლა (აღდგენა)</div>
+                <div class="code-block">
+                    <div class="code-box old"><div><span class="badge old-b">ძველი</span><br>git checkout -- file.txt</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                    <div class="code-box new"><div><span class="badge new-b">ახალი</span><br>git restore file.txt</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>ყურადღება:</strong> აუქმებს ყველაფერს, რაც ამ ფაილში ბოლო კომიტის მერე დაწერეთ!
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ფაილის ამოგდება Staging-დან</div>
+                <div class="code-block">
+                    <div class="code-box old"><div><span class="badge old-b">ძველი</span><br>git reset HEAD file.js</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                    <div class="code-box new"><div><span class="badge new-b">ახალი</span><br>git restore --staged file.js</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>ახსნა:</strong> აუქმებს <code>git add</code> მოქმედებას, კოდს ტოვებს ხელუხლებლად.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ისტორიის ლამაზი გრაფიკით ნახვა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git log --oneline --graph --all <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>სუპერ ფუნქცია:</strong> ჩვეულებრივი <code>git log</code>-ისგან განსხვავებით, ტერმინალშივე დაგიხატავთ ტოტების შეერთების და განშტოებების ვიზუალურ "ხეს" ერთხაზიანი მოკლე კომიტებით.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ბოლო Commit-ის რბილი გაუქმება (კოდი რჩება)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git reset --soft HEAD~1 <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>ახსნა:</strong> აუქმებს ბოლო კომიტს, მაგრამ თქვენს მიერ დაწერილ კოდს არ ეხება.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">🚨 პანიკა: ბოლო კომიტის და კოდის სრული წაშლა</div>
+                <div class="code-block">
+                    <div class="code-box old" style="flex:2; font-weight:bold;">git reset --hard HEAD~1 <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>უყურადღებოდ არ გამოიყენო!</strong> ეს ბრძანება წაშლის როგორც ბოლო კომიტს, ისე თქვენს კოდსაც და დაგაბრუნებთ ზუსტად იმ მდგომარეობაში, რაც 1 კომიტის წინ იყო. უკან დაბრუნება შეუძლებელია!
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">კოდის დროებითი "შენახვა" (Stash)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git stash <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> ინახავს დაუსრულებელ კოდს "ჯიბეში" და ასუფთავებს სამუშაო გარემოს სხვა ტოტზე გადასასვლელად.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">დროებითი კოდის უკან ამოღება</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git stash pop <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> აბრუნებს <code>git stash</code>-ით შენახულ კოდს.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">პროექტის ვერსიის (Tag) შექმნა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git tag -a v1.0.0 -m "რელიზი 1.0" <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> კონკრეტულ მნიშვნელოვან კომიტს (მაგალითად, როცა საიტი მზადაა) ადებს წარწერას "v1.0.0". ეს GitHub-ზე გამოჩნდება როგორც ოფიციალური "Releases" ბლოკი.
+            </div>
+        </div>
+
+    </div>
+
+    <div id="tab-upload" class="tab-content">
+        
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">პროექტის დაკავშირებად სერვერთან (GitHub)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git remote add origin https://github.com/user/repo.git <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> აკავშირებს ლოკალურ რეპოზიტორიას ონლაინ სერვერთან.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">კონექშენის ლინკის შეცვლა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git remote set-url origin https://github.com/user/new-repo.git <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> ცვლის ონლაინ რეპოზიტორიის მისამართს, თუ სახელი შევცვალეთ საიტზე.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">პირველი ატვირთვა სერვერზე</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git push -u origin main <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> ატვირთავს კოდს და აკავშირებს ტოტებს. შემდგომში მხოლოდ <code>git push</code> დაგჭირდებათ.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ჩვეულებრივი ატვირთვა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git push <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> აგზავნის ახალ კომიტებს სერვერზე.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">შექმნილი ვერსიების (Tags) ატვირთვა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git push origin --tags <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> უბრალო <code>git push</code> არ ტვირთავს ტეგებს (ვერსიებს). ეს ბრძანება აუცილებელია, რათა თქვენი დასმული v1.0.0-ები GitHub-ზეც აისახოს.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ონლაინ არსებული ტოტის წაშლა</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git push origin --delete branch_name <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> შლის ტოტს პირდაპირ GitHub-ის სერვერიდან.
+            </div>
+        </div>
+
+    </div>
+
+    <div id="tab-download" class="tab-content">
+        
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">პროექტის სრული გადმოწერა (Clone)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git clone https://github.com/user/repo.git <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> გადმოაქვს მთლიანი ონლაინ პროექტი პირველად თქვენს კომპიუტერში.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ცვლილებების გადმოწერა და გაერთიანება (Pull)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git pull <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> იწერს სერვერიდან სიახლეებს და ავტომატურად აერთიანებს თქვენს მიმდინარე კოდთან.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">პროფესიონალური სუფთა ჩამოტვირთვა (Rebase)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git pull origin main --rebase <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>რატომაა უკეთესი:</strong> ჩვეულებრივი <code>git pull</code> ისტორიაში ქმნის ზედმეტ "Merge Commit"-ებს, რაც აბინძურებს ლოგს. <code>--rebase</code> ფლაგი კი სერვერიდან ჩამოტვირთულ კოდს ჩასვამს თქვენი ლოკალური კოდის "ქვეშ", თითქოს ისტორია სწორხაზოვანია. გუნდებში ამას ძალიან აფასებენ.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">მხოლოდ ინფორმაციის ჩამოტვირთვა (Fetch)</div>
+                <div class="code-block">
+                    <div class="code-box new" style="flex:2">git fetch <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> მხოლოდ ამოწმებს რა შეიცვალა სერვერზე, მაგრამ კოდს ლოკალურად არ გირევთ, სანამ არ გადაწყვეტთ.
+            </div>
+        </div>
+
+        <div class="git-row">
+            <div class="row-main">
+                <div class="task">ონლაინ არსებული ტოტის ლოკალურად გადმოტანა</div>
+                <div class="code-block">
+                    <div class="code-box old"><div><span class="badge old-b">ძველი</span><br>git checkout remote-branch</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                    <div class="code-box new"><div><span class="badge new-b">ახალი</span><br>git switch remote-branch</div> <button class="copy-btn" onclick="copyCode(this)">📋</button></div>
+                </div>
+                <button class="details-btn" onclick="toggleDetails(this)">დეტალურად</button>
+            </div>
+            <div class="details-content">
+                <strong>აღწერა:</strong> მას მერე რაც <code>git fetch</code>-ს გააკეთებთ, ამ ბრძანებით გადმოხვალთ სხვის მიერ ატვირთულ ახალ ტოტზე.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function switchTab(evt, tabId) {
+        const tabContents = document.querySelectorAll(".tab-content");
+        tabContents.forEach(content => content.classList.remove("active"));
+
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+        
+        document.getElementById('search').value = '';
+        filterAll();
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        if (body.getAttribute('data-theme') === 'light') {
+            body.removeAttribute('data-theme');
+        } else {
+            body.setAttribute('data-theme', 'light');
+        }
+    }
+
+    function toggleDetails(btn) {
+        const row = btn.closest('.git-row');
+        const content = row.querySelector('.details-content');
+        content.classList.toggle('show');
+        btn.innerText = content.classList.contains('show') ? 'დახურვა' : 'დეტალურად';
+    }
+
+    function copyCode(btn) {
+        const fullText = btn.parentElement.innerText;
+        const cleanText = fullText.replace('ძველი', '').replace('ახალი', '').replace('📋', '').trim();
+        
+        navigator.clipboard.writeText(cleanText).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = '✅';
+            setTimeout(() => { btn.innerText = originalText; }, 1500);
+        });
+    }
+
+    function filterAll() {
+        const searchValue = document.getElementById('search').value.toLowerCase();
+        const rows = document.querySelectorAll('.git-row');
+        
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            if (text.includes(searchValue)) {
+                row.style.display = '';
+            } else {
+                row.style.setProperty('display', 'none', 'important');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
